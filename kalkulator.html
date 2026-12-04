@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator KAK - SiKAKKU</title>
+    <link rel="icon" type="image/png" href="img/logo-sikakku.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-wrapper">
+            <a href="index.html" class="brand">
+                <div class="brand-logo-slot">
+                    <img src="img/logo-sikakku.png" alt="Logo SiKAKKU" class="brand-logo"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="brand-logo-placeholder">LOGO</span>
+                </div>
+                <div class="brand-text-group">
+                    <span class="brand-title">SiKAKKU <span class="brand-jp">シカック</span></span>
+                    <span class="brand-sub">Simulasi KAK KU</span>
+                </div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="kalkulator.html" class="active">Kalkulator KAK</a></li>
+                    <li><a href="rubrik.html">Rubrik &amp; Berkas</a></li>
+                    <li><a href="panduan.html">Panduan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- ===============================================================
+             KOP DOKUMEN CETAK (Hanya muncul saat Cetak / Simpan PDF)
+             =============================================================== -->
+        <div class="print-only print-header-box">
+            <div class="print-kop-top">
+                <div class="print-logo-slot">
+                    <img src="img/logo-sikakku.png" alt="Logo SiKAKKU"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="brand-logo-placeholder">LOGO</span>
+                </div>
+                <div class="print-kop-text">
+                    <h1>Lembar Rekapitulasi Simulasi Poin KAK</h1>
+                    <p>SiKAKKU (Simulasi KAK KU) &mdash; Acuan Peraturan Rektor Universitas Pamulang No. 1 Tahun 2024</p>
+                </div>
+            </div>
+
+            <table class="print-meta-table">
+                <tr>
+                    <td class="meta-label">Nama Mahasiswa</td>
+                    <td class="meta-val" id="print-nama">-</td>
+                    <td class="meta-label">Jenjang Studi</td>
+                    <td class="meta-val" id="print-jenjang">-</td>
+                </tr>
+                <tr>
+                    <td class="meta-label">NIM</td>
+                    <td class="meta-val" id="print-nim">-</td>
+                    <td class="meta-label">Tanggal Cetak</td>
+                    <td class="meta-val" id="print-tanggal">-</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 1. Identitas & Target Jenjang -->
+        <div class="section-card no-print">
+            <h2 class="section-title">
+                <span>1. Profil Simulasi &amp; Jenjang Studi</span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetProfil()">Reset Input</button>
+            </h2>
+            <div class="grid-2">
+                <div>
+                    <div class="form-group">
+                        <label for="input-nama">Nama Mahasiswa (untuk Header Rekap PDF)</label>
+                        <input type="text" id="input-nama" class="form-control" placeholder="Masukkan nama lengkap" onchange="simpanProfil()">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-nim">NIM (Opsional)</label>
+                        <input type="text" id="input-nim" class="form-control" placeholder="Masukkan NIM" onchange="simpanProfil()">
+                    </div>
+                </div>
+                <div>
+                    <div class="form-group">
+                        <label for="select-jenjang">Pilih Jenjang Studi / Jalur Mahasiswa (Pasal 5)</label>
+                        <select id="select-jenjang" class="form-control" onchange="ubahJenjang()"></select>
+                    </div>
+                    <p style="font-size: 0.88rem; color: #475569;">
+                        Batas minimal poin dan header lembar cetak PDF akan menyesuaikan otomatis sesuai profil di atas.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Ringkasan Dashboard Poin -->
+        <div class="section-card keep-together">
+            <h2 class="section-title">
+                <span>Ringkasan Akumulasi Poin KAK</span>
+                <span id="badge-predikat" class="badge">Predikat: Kurang</span>
+            </h2>
+
+            <div class="grid-4">
+                <div class="stat-box">
+                    <div class="stat-label">Poin Kegiatan</div>
+                    <div class="stat-value text-success" id="stat-poin-kotor">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Pengurangan Etik</div>
+                    <div class="stat-value text-danger" id="stat-poin-kurang">0</div>
+                </div>
+                <div class="stat-box primary">
+                    <div class="stat-label">Total Poin Bersih</div>
+                    <div class="stat-value text-primary" id="stat-poin-bersih">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Target Minimal</div>
+                    <div class="stat-value" id="stat-target-min">100</div>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span>Progres Menuju Batas Minimal</span>
+                    <span id="progress-text">0 / 100 Poin (0%)</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="status-banner" id="status-kelayakan">
+                    Status: Belum memenuhi batas minimal poin untuk syarat sidang tugas akhir.
+                </div>
+            </div>
+
+            <!-- Rincian Pengurangan Pelanggaran -->
+            <div class="print-only print-pelanggaran-box" id="print-pelanggaran-section" style="display: none;">
+                <h4>Rincian Pengurangan Poin Pelanggaran Kode Etik (Pasal 6):</h4>
+                <ul id="print-pelanggaran-list"></ul>
+            </div>
+        </div>
+
+        <!-- 3. Form Input Kegiatan & Simulasi Pelanggaran -->
+        <div class="grid-2 no-print">
+            <!-- Form Tambah Kegiatan -->
+            <div class="section-card">
+                <h2 class="section-title">2. Tambah Aktivitas Kemahasiswaan</h2>
+
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="modeInput" value="rubrik" checked onchange="gantiModeInput()">
+                        Pilih dari Rubrik KAK 2024
+                    </label>
+                    <label>
+                        <input type="radio" name="modeInput" value="kustom" onchange="gantiModeInput()">
+                        Kegiatan Kustom (Manual)
+                    </label>
+                </div>
+
+                <!-- Mode A: Rubrik Standar -->
+                <div id="form-mode-rubrik">
+                    <div class="form-group">
+                        <label for="select-kategori">Kategori Unsur Penilaian</label>
+                        <select id="select-kategori" class="form-control" onchange="isiDropdownKegiatan()"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="select-kegiatan">Jenis Kegiatan</label>
+                        <select id="select-kegiatan" class="form-control" onchange="isiDropdownTingkatan()"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="select-tingkatan">Tingkat / Peran Kegiatan</label>
+                        <select id="select-tingkatan" class="form-control" onchange="tampilkanPreviewRubrik()"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="input-keterangan-rubrik">Nama Acara / Keterangan (Opsional)</label>
+                        <input type="text" id="input-keterangan-rubrik" class="form-control" placeholder="Contoh: Seminar Nasional Teknologi Web 2026">
+                    </div>
+
+                    <div class="preview-box">
+                        <h4>Estimasi Bobot: <span id="preview-poin">-</span> Poin (<span id="preview-periode">-</span>)</h4>
+                        <p style="font-size: 0.85rem; font-weight: 600; margin-bottom: 4px;">Syarat Dokumen Wajib untuk SISPEMA:</p>
+                        <ul id="preview-dokumen"></ul>
+                    </div>
+                </div>
+
+                <!-- Mode B: Kegiatan Kustom -->
+                <div id="form-mode-kustom" style="display: none;">
+                    <div class="form-group">
+                        <label for="input-kustom-nama">Nama Kegiatan</label>
+                        <input type="text" id="input-kustom-nama" class="form-control" placeholder="Contoh: Relawan Acara Kampus">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-kustom-kategori">Kategori / Penyelenggara</label>
+                        <input type="text" id="input-kustom-kategori" class="form-control" placeholder="Contoh: Kegiatan Kustom / Eksternal">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-kustom-poin">Estimasi Poin</label>
+                        <input type="number" id="input-kustom-poin" class="form-control" min="1" max="200" placeholder="Masukkan angka poin (misal: 10)">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-primary" onclick="tambahKegiatan()">+ Tambah ke Daftar Simulasi</button>
+                    <button type="button" class="btn btn-outline" onclick="resetInputKegiatan()">Reset Input</button>
+                </div>
+            </div>
+
+            <!-- Simulasi Pengurangan Pelanggaran (Pasal 6) -->
+            <div class="section-card">
+                <h2 class="section-title">3. Simulasi Pengurangan Poin (Pasal 6)</h2>
+                <p style="font-size: 0.9rem; color: #475569; margin-bottom: 14px;">
+                    Simulasikan pengurangan nilai kumulatif apabila terdapat catatan pelanggaran kode etik dan tata tertib mahasiswa:
+                </p>
+
+                <div class="form-group">
+                    <label for="select-pelanggaran">Jenis Pelanggaran Kode Etik</label>
+                    <select id="select-pelanggaran" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                    <label for="input-catatan-pelanggaran">Catatan Pelanggaran (Opsional)</label>
+                    <input type="text" id="input-catatan-pelanggaran" class="form-control" placeholder="Contoh: Simulasi pelanggaran tata tertib">
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-warning" onclick="tambahPelanggaran()">+ Tambah Pengurangan Poin</button>
+                    <button type="button" class="btn btn-outline" onclick="resetInputPelanggaran()">Reset Input</button>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h4 style="font-size: 0.95rem; margin-bottom: 6px;">Daftar Pengurangan Aktif:</h4>
+                    <div id="list-pelanggaran-aktif">
+                        <p style="font-size: 0.88rem; color: #64748b;">Tidak ada pengurangan poin pelanggaran.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Tabel Rekapitulasi Kegiatan -->
+        <div class="section-card">
+            <div class="section-title">
+                <span>Rincian Daftar Kegiatan &amp; Kelengkapan Berkas SISPEMA</span>
+                <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="cetakRekap()">Cetak / Simpan PDF</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="resetDataSimulasi()">Reset Data Simulasi</button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 38px;">No</th>
+                            <th style="width: 170px;">Kategori</th>
+                            <th>Kegiatan &amp; Keterangan</th>
+                            <th style="width: 145px;">Tingkat / Peran</th>
+                            <th>Syarat Berkas SISPEMA</th>
+                            <th style="width: 60px; text-align: center;">Poin</th>
+                            <th class="no-print" style="width: 78px;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-kegiatan">
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: #64748b;">Belum ada kegiatan yang ditambahkan.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===============================================================
+             FOOTER DOKUMEN CETAK (Hanya muncul saat Cetak / Simpan PDF)
+             =============================================================== -->
+        <div class="print-only print-footer-note">
+            <div>
+                <strong>Catatan:</strong> Dokumen ini merupakan hasil simulasi mandiri melalui aplikasi <strong>SiKAKKU</strong>. 
+                Pengesahan resmi Transkrip KAK (TKAK) dilakukan melalui portal <em>sispema.unpam.ac.id</em>.
+            </div>
+            <div style="text-align: right; white-space: nowrap;">
+                Acuan: Peraturan Rektor UNPAM No. 1/2024
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>SiKAKKU (Simulasi KAK KU)</strong> &mdash; Data simulasi tersimpan otomatis di browser (LocalStorage).</p>
+    </footer>
+
+    <script src="js/data-kak.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

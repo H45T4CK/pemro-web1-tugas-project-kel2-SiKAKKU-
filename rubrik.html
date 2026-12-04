@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Rubrik KAK - SiKAKKU</title>
+    <link rel="icon" type="image/png" href="img/logo-sikakku.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-wrapper">
+            <a href="index.html" class="brand">
+                <div class="brand-logo-slot">
+                    <img src="img/logo-sikakku.png" alt="Logo SiKAKKU" class="brand-logo"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="brand-logo-placeholder">LOGO</span>
+                </div>
+                <div class="brand-text-group">
+                    <span class="brand-title">SiKAKKU <span class="brand-jp">シカック</span></span>
+                    <span class="brand-sub">Simulasi KAK KU</span>
+                </div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="kalkulator.html">Kalkulator KAK</a></li>
+                    <li><a href="rubrik.html" class="active">Rubrik &amp; Berkas</a></li>
+                    <li><a href="panduan.html">Panduan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="section-card">
+            <h2 class="section-title">
+                <span>Katalog Rubrik Penilaian &amp; Syarat Dokumen KAK (Pasal 9)</span>
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                    <a href="https://cms.unpam.ac.id/storage/assets/documents/O4SftkZ6ZrpAly89y3KRNAk4fuypMvNW8HKo5hiS.pdf" 
+                       target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                        Buka PDF Peraturan Resmi
+                    </a>
+                    <span class="badge" id="jumlah-rubrik-tampil" style="background-color: #0284c7;">0 Kegiatan</span>
+                </div>
+            </h2>
+            <p style="color: #475569; margin-bottom: 16px;">
+                Gunakan kolom pencarian atau filter kategori di bawah ini untuk mengecek bobot poin serta dokumen bukti yang harus diunggah ke SISPEMA.
+            </p>
+
+            <div class="grid-2" style="margin-bottom: 16px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="search-rubrik">Cari Kegiatan / Syarat Dokumen</label>
+                    <input type="text" id="search-rubrik" class="form-control" onkeyup="filterRubrik()" placeholder="Ketik kata kunci (misal: seminar, jurnal, HKI, panitia, sertifikat)...">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="filter-kategori-rubrik">Filter Kategori</label>
+                    <select id="filter-kategori-rubrik" class="form-control" onchange="filterRubrik()">
+                        <option value="SEMUA">Semua Kategori Unsur Penilaian</option>
+                        <option value="Tri Dharma Perguruan Tinggi">Tri Dharma Perguruan Tinggi</option>
+                        <option value="Organisasi & Kegiatan Internal Kampus">Organisasi &amp; Kegiatan Internal Kampus</option>
+                        <option value="Organisasi Ekstra Kampus">Organisasi Ekstra Kampus</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 45px;">No</th>
+                            <th style="width: 190px;">Kategori</th>
+                            <th>Jenis Kegiatan</th>
+                            <th>Tingkatan &amp; Bobot Poin</th>
+                            <th style="width: 120px;">Periode</th>
+                            <th>Syarat Berkas SISPEMA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-rubrik"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>
+            &copy; 2026 <strong>SiKAKKU (Simulasi KAK KU)</strong> &mdash; Acuan Tabel Penilaian 
+            <a href="https://cms.unpam.ac.id/storage/assets/documents/O4SftkZ6ZrpAly89y3KRNAk4fuypMvNW8HKo5hiS.pdf" 
+               target="_blank" rel="noopener noreferrer">Peraturan Rektor No. 1 Tahun 2024 (PDF)</a>.
+        </p>
+    </footer>
+
+    <script src="js/data-kak.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

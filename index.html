@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiKAKKU - Simulasi Kredit Aktivitas Kemahasiswaan</title>
+    <!-- Favicon Logo SiKAKKU -->
+    <link rel="icon" type="image/png" href="img/logo-sikakku.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-wrapper">
+            <a href="index.html" class="brand">
+                <!-- SLOT LOGO NAVBAR: Simpan file logomu di folder img/logo-sikakku.png -->
+                <div class="brand-logo-slot">
+                    <img src="img/logo-sikakku.png" alt="Logo SiKAKKU" class="brand-logo"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="brand-logo-placeholder">LOGO</span>
+                </div>
+                <div class="brand-text-group">
+                    <span class="brand-title">SiKAKKU <span class="brand-jp">シカック</span></span>
+                    <span class="brand-sub">Simulasi KAK KU</span>
+                </div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Beranda</a></li>
+                    <li><a href="kalkulator.html">Kalkulator KAK</a></li>
+                    <li><a href="rubrik.html">Rubrik &amp; Berkas</a></li>
+                    <li><a href="panduan.html">Panduan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <!-- SLOT LOGO HERO -->
+            <div class="hero-logo-box">
+                <img src="img/logo-sikakku.png" alt="Logo SiKAKKU"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <span class="brand-logo-placeholder" style="font-size: 0.9rem;">LOGO</span>
+            </div>
+
+            <h1>Hitung &amp; Pantau Tabungan Poin KAK Kamu Secara Mandiri</h1>
+            <p>
+                <strong>SiKAKKU</strong> membantu mahasiswa merencanakan perolehan poin Kredit Aktivitas Kemahasiswaan (KAK), 
+                mengecek kelengkapan berkas SISPEMA, dan memantau syarat kelulusan sidang tugas akhir secara praktis.
+            </p>
+            <div class="hero-actions">
+                <a href="kalkulator.html" class="btn btn-accent">Mulai Simulasi Poin</a>
+                <a href="rubrik.html" class="btn btn-outline">Lihat Tabel Rubrik KAK</a>
+                <a href="https://cms.unpam.ac.id/storage/assets/documents/O4SftkZ6ZrpAly89y3KRNAk4fuypMvNW8HKo5hiS.pdf" 
+                   target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                    Unduh PDF Peraturan KAK
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Ringkasan Target Jenjang (Pasal 5) -->
+        <div class="section-card">
+            <h2 class="section-title">Nilai Kumulatif Minimal Berdasarkan Jenjang (Pasal 5)</h2>
+            <p style="margin-bottom: 16px; color: #475569;">
+                Setiap mahasiswa aktif wajib memenuhi batas poin kumulatif minimal sesuai jenjang studi yang ditempuh:
+            </p>
+            <div class="grid-4">
+                <div class="info-card">
+                    <h3>Sarjana (S-1) &amp; D-IV</h3>
+                    <div class="poin-highlight">100 Poin</div>
+                    <p>Target akumulasi selama masa studi normal 4 tahun.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Diploma III (D-III)</h3>
+                    <div class="poin-highlight">75 Poin</div>
+                    <p>Target akumulasi selama masa studi normal 3 tahun.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Program RPL</h3>
+                    <div class="poin-highlight">50 Poin</div>
+                    <p>Rekognisi Pembelajaran Lampau selama masa studi 2 tahun.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Beasiswa Full</h3>
+                    <div class="poin-highlight">150 Poin</div>
+                    <p>Mahasiswa penerima beasiswa penuh APBN/APBD selama 4 tahun.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fungsi KAK & Ketentuan Predikat (Pasal 2 & Pasal 8) -->
+        <div class="grid-2">
+            <div class="section-card">
+                <h2 class="section-title">Fungsi Utama Poin KAK (Pasal 2)</h2>
+                <ul class="guide-list">
+                    <li><strong>Syarat Sidang Akhir:</strong> Menjadi syarat wajib untuk mengikuti Sidang Tugas Akhir, Skripsi, Project Work, atau Ujian Komprehensif.</li>
+                    <li><strong>Pengajuan Beasiswa:</strong> Menjadi syarat seleksi Beasiswa APBN, instansi internal, maupun instansi eksternal.</li>
+                    <li><strong>Mahasiswa Berprestasi:</strong> Menjadi syarat administrasi untuk mengikuti Seleksi Mahasiswa Berprestasi.</li>
+                </ul>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title">Ketentuan Predikat KAK (Pasal 8)</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Predikat</th>
+                                <th>Rentang Perolehan Poin</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge" style="background-color: #059669;">Unggul</span></td>
+                                <td>Lebih dari 200 Poin (&ge; 200)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge" style="background-color: #2563eb;">Sangat Baik</span></td>
+                                <td>100 &ndash; 199 Poin</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge" style="background-color: #d97706;">Baik</span></td>
+                                <td>50 &ndash; 99 Poin</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge" style="background-color: #dc2626;">Kurang</span></td>
+                                <td>Kurang dari 50 Poin (&lt; 50)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>SiKAKKU (Simulasi KAK KU)</strong> &mdash; Aplikasi Simulasi Mandiri Mahasiswa.</p>
+        <p>
+            Acuan perhitungan: 
+            <a href="https://cms.unpam.ac.id/storage/assets/documents/O4SftkZ6ZrpAly89y3KRNAk4fuypMvNW8HKo5hiS.pdf" 
+               target="_blank" rel="noopener noreferrer">
+                Peraturan Rektor Universitas Pamulang Nomor 1 Tahun 2024 tentang KAK (PDF)
+            </a>
+        </p>
+    </footer>
+</body>
+</html>
